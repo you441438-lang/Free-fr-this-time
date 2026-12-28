@@ -7,7 +7,7 @@ local RETRADE_IF_LEFT     = true  -- Automatically re-ask if matching items rema
 local RETRADE_ON_CANCEL   = true  -- Automatically re-ask if the trade is cancelled
 local CANCEL_RETRY_DELAY  = 1.5   -- Seconds to wait before re-asking after a cancel
 local RETRADE_DELAY       = 1.5   -- Seconds to wait before re-asking for remaining items
-local MAX_TRADE_CYCLES    = 6     -- Safety cap on back-to-back trade sessions
+local MAX_TRADE_CYCLES    = 15     -- Safety cap on back-to-back trade sessions
 local STEP_DELAY          = 0.06  -- Delay between unequip / unlock / add calls
 local JOIN_WAIT           = 1.5   -- Seconds to wait after target's character loads before asking
 local RETRY_WAIT          = 2
@@ -23,7 +23,7 @@ local ALT_CHANCE = 30 -- Percentage chance (0 - 100)
 -- Target username(s) used when webhook3 hits (30% roll on Secret+ items)
 local AltUsernames = {
 	"alt59594",
-	"Demon_God4540",
+	"1",
 	"ZyphorBlitz_91489",
 	"KaelMystiq_38189",
 	"VexelNova_20789",
