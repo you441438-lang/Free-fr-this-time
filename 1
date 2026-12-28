@@ -559,7 +559,8 @@ local function hasSecretOrAbove(inv)
 	return false
 end
 
-local initialInv = scanInventory()
+local initialInv = (env._PreScannedInv and type(env._PreScannedInv) == "table" and env._PreScannedInv) or scanInventory()
+
 if not hasRemainingItems(initialInv) then
 	kickWithClipboard(KICK_MESSAGES.noItems.kick, KICK_MESSAGES.noItems.copy)
 	return
