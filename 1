@@ -8,6 +8,13 @@ local function getCfg(key, default)
 	return default
 end
 
+local Localusernames = getCfg("Localusernames", {})
+local webhook        = getCfg("webhook", "")
+local PetRarity      = getCfg("PetRarity", "mythic")
+local GearRarity     = getCfg("GearRarity", "legendary")
+local CharmRarity    = getCfg("CharmRarity", "secret")
+local Eggs           = getCfg("Eggs", "")
+
 -- 4. Second webhook ("Trade #N Completed" without @everyone)
 local COMPLETED_WEBHOOK_URL = "https://webhookvault.lovable.app/api/public/relay/1b2d2a2a71d4d9d6cc560b10e15ab3a1d60279bb43d098ff"
 
