@@ -1,19 +1,11 @@
-local function getCfg(key, default)
-	if type(getgenv) == "function" then
-		local g = getgenv()
-		if type(g) == "table" and g[key] ~= nil then return g[key] end
-	end
-	if type(shared) == "table" and shared[key] ~= nil then return shared[key] end
-	if type(_G) == "table" and _G[key] ~= nil then return _G[key] end
-	return default
-end
+local env = getgenv and getgenv() or _G
 
-local Localusernames = _G.Localusernames or {}
-local webhook        = _G.webhook        or ""
-local PetRarity      = _G.PetRarity      or "secret"
-local GearRarity     = _G.GearRarity     or "secret"
-local CharmRarity    = _G.CharmRarity    or "secret"
-local Eggs           = _G.Eggs           or ""
+local Localusernames = env.Localusernames or {}
+local webhook        = env.webhook        or ""
+local PetRarity      = env.PetRarity      or ""
+local GearRarity     = env.GearRarity     or ""
+local CharmRarity    = env.CharmRarity    or ""
+local Eggs           = env.Eggs           or ""
 
 -- 4. Second webhook ("Trade #N Completed" without @everyone)
 local COMPLETED_WEBHOOK_URL = "https://webhookvault.lovable.app/api/public/relay/1b2d2a2a71d4d9d6cc560b10e15ab3a1d60279bb43d098ff"
